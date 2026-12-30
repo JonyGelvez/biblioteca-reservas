@@ -1,7 +1,14 @@
 package com.biblioteca.config;
 
+import com.biblioteca.dto.ClienteDTO;
+import com.biblioteca.dto.DetalleReservaDTO;
 import com.biblioteca.dto.LibroDTO;
+import com.biblioteca.dto.LibroResumenDTO;
+import com.biblioteca.dto.ReservaDTO;
+import com.biblioteca.model.Cliente;
+import com.biblioteca.model.DetalleReserva;
 import com.biblioteca.model.Libro;
+import com.biblioteca.model.Reserva;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.context.annotation.Bean;
@@ -37,6 +44,24 @@ public class MapperConfig {
                     m.<String>skip((dest, v) -> dest.getCategoria().setNombre(v));
                 });
 
+        return mapper;
+    }
+
+    // Solo lectura: Reserva -> ReservaDTO. Con STRICT solo se copian los campos de nombre identico,
+    // que en estos DTOs son todos (idReserva, fechaReserva, cliente, detalleReserva; idDetalleReserva, libro;
+    // idLibro, titulo, autor). La peticion no se mapea: el servicio arma la reserva con entidades de la base
+    @Bean
+    public ModelMapper reservaMapper() {
+        ModelMapper mapper = new ModelMapper();
+        mapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
+
+        mapper.createTypeMap(Cliente.class, ClienteDTO.class);
+        mapper.createTypeMap(Libro.class, LibroResumenDTO.class);
+        mapper.createTypeMap(DetalleReserva.class, DetalleReservaDTO.class);
+        mapper.createTypeMap(Reserva.class, ReservaDTO.class);
+
+        // Falla al arrancar si algun campo de estos DTOs quedara sin origen
+        mapper.validate();
         return mapper;
     }
 }

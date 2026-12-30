@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada: probada en ejecución parcialmente (ver Parte 2) |
+| **Estado** | Implementada y probada en ejecución; pendientes: contrato completo, `PUT` con `nombreCategoria`, categoría inactiva en el select, filtro, paginación y orden, menú (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria`. Requiere `categoria-crud` implementada |
@@ -67,13 +67,13 @@ Frontend (`src/app/`):
 
 ## Criterios de aceptación
 - [ ] Los cinco endpoints responden como indica el contrato.
-- [ ] `GET` devuelve `idCategoria` y `nombreCategoria` con valor.
+- [x] `GET` devuelve `idCategoria` y `nombreCategoria` con valor.
 - [ ] La respuesta de `PUT` también trae `nombreCategoria`.
-- [ ] Un ISBN con formato incorrecto devuelve `400`.
+- [x] Un ISBN con formato incorrecto devuelve `400`.
 - [x] Se pueden registrar dos ejemplares con el mismo ISBN.
 - [ ] El formulario elige la categoría de una lista con las categorías activas; al editar, también aparece la actual aunque esté inactiva.
-- [ ] La tabla muestra "Disponible" o "Reservado".
-- [ ] Un id inexistente devuelve `404` con el formato de error común.
+- [x] La tabla muestra "Disponible" o "Reservado".
+- [x] Un id inexistente devuelve `404` con el formato de error común.
 - [ ] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
@@ -114,4 +114,10 @@ Frontend (`src/app/`):
     - `libroMapper` LibroDTO → Libro con `nombreCategoria="NOMBRE HACKEADO"` devuelve `categoria=Categoria(idCategoria=5, nombre=null, ...)`: el nombre no se escribe.
   - Prueba manual del desarrollador el 2026-12-30, con el backend y PostgreSQL reales y el frontend.
     - Verificado: listar libros con el nombre de la categoría; crear; registrar dos ejemplares con el mismo ISBN; editar y cambiar de categoría sin que se altere la categoría; cambiar entre Disponible y Reservado al editar; eliminar con diálogo de confirmación; validación del ISBN en el formulario; la lista se actualiza sin recargar la página.
-    - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`) y `GET /v1/libros/{id}` por separado; que `GET` devuelva también `idCategoria` con valor y que la respuesta de `PUT` traiga `nombreCategoria` (comprobado en la respuesta HTTP, no solo en la tabla); `400` del backend por ISBN mal formado (solo se probó el formulario); `404` de libro y de categoría inexistentes; que el select muestre solo las categorías activas y, al editar, la actual aunque esté inactiva; que la tabla muestre "Disponible" o "Reservado"; filtro, paginación y orden de la tabla; entrada en el menú lateral; `409` al eliminar un libro con reservas (aún no existe el módulo de reservas).
+  - Prueba manual del desarrollador el 2026-12-30, al probar `reserva`: los libros reservados aparecen como "Reservado" en la tabla; eliminar un libro con reservas → `409`.
+  - Pruebas por HTTP de Claude el 2026-12-30 con `curl` contra el backend real en `http://localhost:8080` (PostgreSQL real), sin crear ni borrar datos válidos; antes y después se contaron los registros y no cambió ninguno.
+    - `GET /v1/libros/9999` → `404` con el formato común.
+    - `GET /v1/libros` y `GET /v1/libros/2` devuelven `idCategoria` y `nombreCategoria` con valor (p. ej. `1`, "Novela").
+    - `POST /v1/libros` con `{}` → `400` indicando `titulo`, `autor`, `isbn`, `disponible` e `idCategoria`.
+    - ISBN `978-0132350884` (con guion) y ISBN de 11 dígitos → `400` "isbn: debe tener 10 o 13 caracteres sin guiones (ISBN-10 puede terminar en X)".
+  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`); que la respuesta de `PUT` traiga `nombreCategoria` (comprobado en la respuesta HTTP); `404` al guardar con una categoría inexistente; que el select muestre solo las categorías activas y, al editar, la actual aunque esté inactiva; filtro, paginación y orden de la tabla; entrada en el menú lateral.

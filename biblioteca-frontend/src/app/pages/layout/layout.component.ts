@@ -37,5 +37,7 @@ export class LayoutComponent {
     { name: 'Categorías', icon: 'category', url: '/pages/categoria' },
     { name: 'Clientes', icon: 'people', url: '/pages/cliente' },
     { name: 'Libros', icon: 'menu_book', url: '/pages/libro' },
+    { name: 'Reservas', icon: 'event_note', url: '/pages/reserva', exact: true },
+    { name: 'Nueva reserva', icon: 'bookmark_add', url: '/pages/reserva/new' },
   ];
 }

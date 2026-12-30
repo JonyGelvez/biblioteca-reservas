@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada y probada en ejecución; pendientes: `404`, `400` directo a la API, filtro, paginación y orden |
+| **Estado** | Implementada y probada en ejecución; pendientes: filtro, paginación y orden |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Primer vertical: define la forma que copian los demás |
@@ -61,10 +61,10 @@ Frontend (`src/app/`):
 
 ## Criterios de aceptación
 - [x] Los cinco endpoints responden como indica el contrato.
-- [ ] Nombre o descripción vacíos devuelven `400` indicando el campo.
+- [x] Nombre o descripción vacíos devuelven `400` indicando el campo.
 - [x] Un nombre repetido devuelve `409`.
 - [x] El estado se muestra como "Activa" o "Inactiva".
-- [ ] Un id inexistente devuelve `404` con el formato de error común.
+- [x] Un id inexistente devuelve `404` con el formato de error común.
 - [ ] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
@@ -97,4 +97,8 @@ Frontend (`src/app/`):
   - Eliminar una categoría con libros → `409`.
   - Validación de campos vacíos en el formulario.
   - La lista se actualiza sin recargar la página.
-  - Sin probar: `404` por id inexistente, `400` llamando directo a la API con campos vacíos, y el filtro, la paginación y el orden de la tabla.
+  - Sin probar: el filtro, la paginación y el orden de la tabla.
+  - Pruebas por HTTP de Claude el 2026-12-30 con `curl` contra el backend real en `http://localhost:8080` (PostgreSQL real), sin crear ni borrar datos válidos; antes y después se contaron los registros y no cambió ninguno.
+  - `GET /v1/categorias/9999` → `404` con el formato común (`datetime`, `message` "No existe un registro con id: 9999", `details`).
+  - `POST /v1/categorias` con `{}` → `400` "nombre: es obligatorio, descripcion: es obligatorio, estado: es obligatorio".
+  - `POST /v1/categorias` con nombre `""` y descripción en blanco → `400` "descripcion: es obligatorio, nombre: es obligatorio".

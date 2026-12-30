@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada: probada en ejecución parcialmente (ver Parte 2) |
+| **Estado** | Implementada y probada en ejecución; pendientes: contrato completo, filtro, paginación y orden, menú (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria` |
@@ -63,11 +63,11 @@ Frontend (`src/app/`):
 
 ## Criterios de aceptación
 - [ ] Los cinco endpoints responden como indica el contrato.
-- [ ] Una cédula con letras o con otra longitud devuelve `400`.
-- [ ] Un correo con formato incorrecto devuelve `400`.
+- [x] Una cédula con letras o con otra longitud devuelve `400`.
+- [x] Un correo con formato incorrecto devuelve `400`.
 - [x] Una cédula repetida devuelve `409`.
 - [x] El formulario muestra los errores de validación antes de enviar.
-- [ ] Un id inexistente devuelve `404` con el formato de error común.
+- [x] Un id inexistente devuelve `404` con el formato de error común.
 - [ ] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
@@ -97,4 +97,11 @@ Frontend (`src/app/`):
   - Frontend: `npm run build` → primer intento falló con NG8022 (`maxlength` en un input con `[formField]`); se quitó el atributo y el segundo intento terminó con `Application bundle generation complete`, sin errores ni advertencias.
 - **Probado en ejecución:** prueba manual del desarrollador el 2026-12-30, con el backend y PostgreSQL reales y el frontend.
   - Verificado: listar clientes; crear un cliente con cédula que empieza en cero (el cero inicial se conserva); editar; eliminar con diálogo de confirmación; cédula repetida → `409`; el formulario muestra los errores de cédula y de correo incorrectos antes de enviar; la lista se actualiza sin recargar la página tras crear, editar y eliminar.
-  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`) y `GET /v1/clientes/{id}` por separado; `400` del backend por cédula o correo inválidos (solo se probó la validación del formulario); errores de nombres y apellidos en el formulario; `404` por id inexistente; filtro, paginación y orden de la tabla; `409` al eliminar un cliente con reservas (aún no existe el módulo de reservas); entrada en el menú lateral.
+  - Prueba manual del desarrollador el 2026-12-30, al probar `reserva`: eliminar un cliente con reservas → `409`.
+  - Pruebas por HTTP de Claude el 2026-12-30 con `curl` contra el backend real en `http://localhost:8080` (PostgreSQL real), sin crear ni borrar datos válidos; antes y después se contaron los registros y no cambió ninguno.
+    - `GET /v1/clientes/9999` → `404` con el formato común.
+    - `POST /v1/clientes` con `{}` → `400` indicando `nombres`, `apellidos`, `cedula` y `email`.
+    - Cédula `09000000AB` y cédula de 9 dígitos → `400` "cedula: debe tener exactamente 10 digitos".
+    - Correo `no-es-correo` → `400` "email: no tiene un formato de correo valido".
+    - `GET /v1/clientes` devuelve las cédulas con el cero inicial (`0900000001`).
+  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`); errores de nombres y apellidos en el formulario; filtro, paginación y orden de la tabla; entrada en el menú lateral.
