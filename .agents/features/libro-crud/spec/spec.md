@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada y probada en ejecución; pendientes: contrato completo, `PUT` con `nombreCategoria`, categoría inactiva en el select, filtro, paginación y orden, menú (ver Parte 2) |
+| **Estado** | Implementada y probada en ejecución; pendientes: códigos exactos del contrato y respuesta de `PUT` con `nombreCategoria` (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria`. Requiere `categoria-crud` implementada |
@@ -71,13 +71,13 @@ Frontend (`src/app/`):
 - [ ] La respuesta de `PUT` también trae `nombreCategoria`.
 - [x] Un ISBN con formato incorrecto devuelve `400`.
 - [x] Se pueden registrar dos ejemplares con el mismo ISBN.
-- [ ] El formulario elige la categoría de una lista con las categorías activas; al editar, también aparece la actual aunque esté inactiva.
+- [x] El formulario elige la categoría de una lista con las categorías activas; al editar, también aparece la actual aunque esté inactiva.
 - [x] La tabla muestra "Disponible" o "Reservado".
 - [x] Un id inexistente devuelve `404` con el formato de error común.
-- [ ] La tabla muestra los registros con filtro, paginación y orden.
+- [x] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
-- [ ] La pantalla aparece en el menú lateral.
+- [x] La pantalla aparece en el menú lateral.
 - [x] Backend y frontend compilan.
 
 ---
@@ -120,4 +120,5 @@ Frontend (`src/app/`):
     - `GET /v1/libros` y `GET /v1/libros/2` devuelven `idCategoria` y `nombreCategoria` con valor (p. ej. `1`, "Novela").
     - `POST /v1/libros` con `{}` → `400` indicando `titulo`, `autor`, `isbn`, `disponible` e `idCategoria`.
     - ISBN `978-0132350884` (con guion) y ISBN de 11 dígitos → `400` "isbn: debe tener 10 o 13 caracteres sin guiones (ISBN-10 puede terminar en X)".
-  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`); que la respuesta de `PUT` traiga `nombreCategoria` (comprobado en la respuesta HTTP); `404` al guardar con una categoría inexistente; que el select muestre solo las categorías activas y, al editar, la actual aunque esté inactiva; filtro, paginación y orden de la tabla; entrada en el menú lateral.
+  - Prueba manual del desarrollador el 2026-12-30 (segunda ronda): filtro, orden y paginación de la tabla; la pantalla aparece en el menú lateral; crear, ver, editar y eliminar desde la pantalla; tras editar un libro la tabla muestra su categoría; una categoría inactiva no aparece en el select al crear un libro, pero sí al editar uno que ya la tiene.
+  - Pendiente de probar: códigos exactos del contrato (`201` + `Location` en `POST`, `204` en `DELETE`) en la respuesta HTTP; que la respuesta de `PUT` traiga `nombreCategoria` (la tabla vuelve a pedir la lista, así que no lo demuestra); `404` al guardar con una categoría inexistente.

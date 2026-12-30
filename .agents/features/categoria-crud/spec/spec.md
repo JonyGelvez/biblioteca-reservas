@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada y probada en ejecución; pendientes: filtro, paginación y orden |
+| **Estado** | Implementada y probada en ejecución |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Primer vertical: define la forma que copian los demás |
@@ -65,7 +65,7 @@ Frontend (`src/app/`):
 - [x] Un nombre repetido devuelve `409`.
 - [x] El estado se muestra como "Activa" o "Inactiva".
 - [x] Un id inexistente devuelve `404` con el formato de error común.
-- [ ] La tabla muestra los registros con filtro, paginación y orden.
+- [x] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
 - [x] La pantalla aparece en el menú lateral.
@@ -97,7 +97,7 @@ Frontend (`src/app/`):
   - Eliminar una categoría con libros → `409`.
   - Validación de campos vacíos en el formulario.
   - La lista se actualiza sin recargar la página.
-  - Sin probar: el filtro, la paginación y el orden de la tabla.
+  - Segunda ronda del desarrollador, el mismo día: el filtro, el orden y la paginación de la tabla funcionan.
   - Pruebas por HTTP de Claude el 2026-12-30 con `curl` contra el backend real en `http://localhost:8080` (PostgreSQL real), sin crear ni borrar datos válidos; antes y después se contaron los registros y no cambió ninguno.
   - `GET /v1/categorias/9999` → `404` con el formato común (`datetime`, `message` "No existe un registro con id: 9999", `details`).
   - `POST /v1/categorias` con `{}` → `400` "nombre: es obligatorio, descripcion: es obligatorio, estado: es obligatorio".

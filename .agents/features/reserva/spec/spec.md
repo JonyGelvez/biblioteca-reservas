@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada y probada en ejecución; pendientes: tabla vacía de un cliente sin reservas, concurrencia real (ver Parte 2) |
+| **Estado** | Implementada y probada en ejecución; sin probar: concurrencia real y algunos códigos del `POST` (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria`. Requiere clientes y libros implementados |
@@ -122,7 +122,7 @@ Frontend:
 - [x] Con dos ejemplares del mismo título, reservar uno deja disponible el otro.
 - [x] Una reserva sin libros o sin cliente devuelve `400`.
 - [x] El listado muestra fecha, cliente y libros.
-- [ ] El filtro por cliente muestra solo sus reservas; un cliente sin reservas muestra la tabla vacía.
+- [x] El filtro por cliente muestra solo sus reservas; un cliente sin reservas muestra la tabla vacía.
 - [x] Backend y frontend compilan.
 
 ---
@@ -171,4 +171,5 @@ Frontend:
     - `POST /v1/reservas` con el libro 2 (disponible) y el libro 3 (ya reservado) → `409` `El libro "Effective Java" (id 3) no esta disponible`. Después el libro 2 sigue con `disponible = true` y siguen existiendo las mismas 2 reservas: el rollback funcionó.
     - `GET /v1/reservas` devuelve la más reciente primero (reserva 2 antes que la 1), con 2 detalles en la reserva de dos libros.
     - `GET /v1/reservas/cliente/1` y `/cliente/2` devuelven solo sus reservas; `/cliente/9999` → `200` con `[]`.
-  - Pendiente de probar: la tabla vacía en pantalla al filtrar por un cliente sin reservas (hoy los dos clientes tienen reservas; la API sí devuelve `[]`); el bloqueo con dos peticiones realmente simultáneas (la prueba de la otra pestaña fue secuencial); `201` + cabecera `Location` del `POST`; `404` por cliente o libro inexistente en el `POST`; libro repetido en la petición → `409`.
+  - Prueba manual del desarrollador el 2026-12-30 (segunda ronda): al filtrar por un cliente sin reservas la tabla aparece vacía.
+  - Pendiente de probar (no son criterios de aceptación): el bloqueo con dos peticiones realmente simultáneas (la prueba de la otra pestaña fue secuencial); `201` + cabecera `Location` del `POST`; `404` por cliente o libro inexistente en el `POST`; libro repetido en la petición → `409`.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Implementada y probada en ejecución; pendientes: contrato completo, filtro, paginación y orden, menú (ver Parte 2) |
+| **Estado** | Implementada y probada en ejecución; pendiente: códigos exactos del contrato (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria` |
@@ -68,10 +68,10 @@ Frontend (`src/app/`):
 - [x] Una cédula repetida devuelve `409`.
 - [x] El formulario muestra los errores de validación antes de enviar.
 - [x] Un id inexistente devuelve `404` con el formato de error común.
-- [ ] La tabla muestra los registros con filtro, paginación y orden.
+- [x] La tabla muestra los registros con filtro, paginación y orden.
 - [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
 - [x] Eliminar pide confirmación.
-- [ ] La pantalla aparece en el menú lateral.
+- [x] La pantalla aparece en el menú lateral.
 - [x] Backend y frontend compilan.
 
 ---
@@ -104,4 +104,5 @@ Frontend (`src/app/`):
     - Cédula `09000000AB` y cédula de 9 dígitos → `400` "cedula: debe tener exactamente 10 digitos".
     - Correo `no-es-correo` → `400` "email: no tiene un formato de correo valido".
     - `GET /v1/clientes` devuelve las cédulas con el cero inicial (`0900000001`).
-  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`); errores de nombres y apellidos en el formulario; filtro, paginación y orden de la tabla; entrada en el menú lateral.
+  - Prueba manual del desarrollador el 2026-12-30 (segunda ronda): filtro, orden y paginación de la tabla; la pantalla aparece en el menú lateral; crear, ver, editar y eliminar desde la pantalla.
+  - Pendiente de probar: códigos exactos del contrato (`201` + `Location` en `POST`, `204` en `DELETE`) en la respuesta HTTP; errores de nombres y apellidos en el formulario.
