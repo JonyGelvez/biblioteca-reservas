@@ -1,0 +1,26 @@
+<div class="example-container">
+    <mat-toolbar class="example-toolbar">
+        <button mat-icon-button (click)="sidenav.toggle()" aria-label="Abrir o cerrar el menú">
+            <mat-icon>{{ sidenav.opened ? 'close' : 'menu' }}</mat-icon>
+        </button>
+        <span>BIBLIOTECA</span>
+    </mat-toolbar>
+
+    <mat-sidenav-container class="example-sidenav-container">
+        <mat-sidenav #sidenav class="sidenav" mode="side" opened>
+            <mat-nav-list aria-label="Menú principal">
+                @for (m of menus; track m.url) {
+                    <a mat-list-item [routerLink]="m.url" routerLinkActive #link="routerLinkActive"
+                        [routerLinkActiveOptions]="{ exact: m.exact ?? false }" [activated]="link.isActive">
+                        <mat-icon matListItemIcon>{{ m.icon }}</mat-icon>
+                        <span matListItemTitle>{{ m.name }}</span>
+                    </a>
+                }
+            </mat-nav-list>
+        </mat-sidenav>
+
+        <mat-sidenav-content>
+            <router-outlet></router-outlet>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>
