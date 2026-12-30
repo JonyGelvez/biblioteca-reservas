@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aprobada: pendiente de implementar |
+| **Estado** | Implementada y probada en ejecución; pendientes: `404`, `400` directo a la API, filtro, paginación y orden |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Primer vertical: define la forma que copian los demás |
@@ -60,24 +60,41 @@ Frontend (`src/app/`):
 - Ruta en `pages/pages.routes.ts` y entrada en el menú de `layout.component.ts`
 
 ## Criterios de aceptación
-- [ ] Los cinco endpoints responden como indica el contrato.
+- [x] Los cinco endpoints responden como indica el contrato.
 - [ ] Nombre o descripción vacíos devuelven `400` indicando el campo.
-- [ ] Un nombre repetido devuelve `409`.
-- [ ] El estado se muestra como "Activa" o "Inactiva".
+- [x] Un nombre repetido devuelve `409`.
+- [x] El estado se muestra como "Activa" o "Inactiva".
 - [ ] Un id inexistente devuelve `404` con el formato de error común.
 - [ ] La tabla muestra los registros con filtro, paginación y orden.
-- [ ] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
-- [ ] Eliminar pide confirmación.
-- [ ] La pantalla aparece en el menú lateral.
-- [ ] Backend y frontend compilan.
+- [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
+- [x] Eliminar pide confirmación.
+- [x] La pantalla aparece en el menú lateral.
+- [x] Backend y frontend compilan.
 
 ---
 
 # Parte 2 — Implementación
 
-*Se completa después de implementar.*
+*Completada el 2026-12-30 con el agente `writer-full-stack-code`.*
 
-- **Archivos creados y modificados:** pendiente
-- **Diferencias con la Parte 1:** pendiente
-- **Compilado:** pendiente
-- **Probado en ejecución:** pendiente
+- **Archivos creados y modificados:**
+  - Backend, creados (`biblioteca-backend/src/main/java/com/biblioteca/`): `model/Categoria.java`, `dto/CategoriaDTO.java`, `repo/ICategoriaRepo.java`, `service/ICategoriaService.java`, `service/impl/CategoriaServiceImpl.java`, `controller/CategoriaController.java`.
+  - Frontend, creados (`biblioteca-frontend/src/app/`): `model/categoria.ts`, `services/categoria.service.ts`, `store/categoria.store.ts`, `store/categoria-edit.store.ts`, `pages/forms/categoria.form.ts`, `pages/categoria/categoria.component.{ts,html,css}`, `pages/categoria/categoria-edit/categoria-edit.component.{ts,html,css}`.
+  - Frontend, modificados: `pages/pages.routes.ts` (ruta `categoria` con hijas `new` y `edit/:id`) y `pages/layout/layout.component.ts` (entrada "Categorías" en `menus`).
+  - No se modificaron las piezas genéricas (`ICRUD`, `CRUDImpl`, `IGenericRepo`, `GenericService`, `NotificationService`, `ConfirmDialogComponent`, `ResponseExceptionHandler`, `MapperConfig`, interceptor) ni se agregaron dependencias.
+- **Diferencias con la Parte 1:** ninguna en el contrato ni en el modelo. Decisiones de implementación:
+  - El `409` por nombre repetido y por eliminar una categoría con libros no se programa en el servicio: lo producen las restricciones `uk_categoria_nombre` y `fk_libro_categoria` de la base, y `ResponseExceptionHandler` convierte la `DataIntegrityViolationException` en `409` con su mensaje genérico. La entidad declara `uk_categoria_nombre` para que coincida con `01_schema.sql`.
+  - En `POST` se ignora el `idCategoria` que venga en el cuerpo (lo genera la base).
+  - Los mensajes de éxito pasan por `NotificationService` y la pantalla de lista los muestra con un snackbar; los errores los muestra solo el interceptor.
+  - El formulario de crear/editar se muestra sobre la tabla (ruta hija) y usa el `CategoriaStore` de la lista para recargarla al guardar.
+  - El filtro de la tabla busca por id, nombre, descripción y el texto del estado ("Activa"/"Inactiva").
+- **Compilado:**
+  - Backend: `./mvnw clean package -DskipTests` → `Compiling 16 source files ... BUILD SUCCESS`.
+  - Frontend: `npm run build` → `Application bundle generation complete`, sin errores ni advertencias.
+- **Probado en ejecución:** el 2026-12-30 el desarrollador lo probó a mano desde la pantalla, con el backend y PostgreSQL reales:
+  - Listar, crear, editar (incluido pasar una categoría a inactiva) y eliminar con confirmación.
+  - Nombre repetido → `409`.
+  - Eliminar una categoría con libros → `409`.
+  - Validación de campos vacíos en el formulario.
+  - La lista se actualiza sin recargar la página.
+  - Sin probar: `404` por id inexistente, `400` llamando directo a la API con campos vacíos, y el filtro, la paginación y el orden de la tabla.

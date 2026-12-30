@@ -19,6 +19,7 @@ SPA con Angular 22 y Angular Material. Consume `environment.HOST` + `/v1/<recurs
 - Control de flujo `@if` / `@for`; no `*ngIf` / `*ngFor`. No usar `any`.
 - Eliminar siempre pide confirmación con `ConfirmDialogComponent`.
 - Los errores HTTP los muestra `server-error.interceptor.ts`: no repetir ese manejo en los componentes.
+- Antes de leer `value()` de un `httpResource` comprueba `hasValue()`: `value()` lanza NG0991 si la petición falló. En listas, sin valor usa `[]`.
 - Textos de la interfaz en español.
 
 ## Skills

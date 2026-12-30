@@ -1,0 +1,34 @@
+<section class="categoria-edit mat-elevation-z2">
+    <h3>{{ $isEdit() ? 'Editar categoría' : 'Nueva categoría' }}</h3>
+
+    <form (submit)="$event.preventDefault(); save()" novalidate>
+        <mat-form-field class="full">
+            <mat-label>Nombre</mat-label>
+            <input matInput [formField]="form.nombre">
+            @if (form.nombre().touched()) {
+                @for (error of form.nombre().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <mat-form-field class="full">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput [formField]="form.descripcion" rows="2"></textarea>
+            @if (form.descripcion().touched()) {
+                @for (error of form.descripcion().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <mat-slide-toggle [formField]="form.estado">
+            {{ form.estado().value() ? 'Activa' : 'Inactiva' }}
+        </mat-slide-toggle>
+
+        <div class="actions">
+            <button mat-flat-button type="submit">Guardar</button>
+            <a mat-button class="cancel-button" routerLink="/pages/categoria">Cancelar</a>
+        </div>
+    </form>
+</section>

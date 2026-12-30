@@ -34,5 +34,6 @@ export class LayoutComponent {
   // Cada spec agrega aqui la entrada de su pantalla
   protected readonly menus: MenuItem[] = [
     { name: 'Inicio', icon: 'home', url: '/pages/home' },
+    { name: 'Categorías', icon: 'category', url: '/pages/categoria' },
   ];
 }
