@@ -35,5 +35,6 @@ export class LayoutComponent {
   protected readonly menus: MenuItem[] = [
     { name: 'Inicio', icon: 'home', url: '/pages/home' },
     { name: 'Categorías', icon: 'category', url: '/pages/categoria' },
+    { name: 'Clientes', icon: 'people', url: '/pages/cliente' },
   ];
 }

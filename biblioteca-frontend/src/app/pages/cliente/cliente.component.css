@@ -1,0 +1,21 @@
+.cliente {
+    padding: 16px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filter {
+    width: 100%;
+}
+
+table {
+    width: 100%;
+}
+
+.no-data {
+    padding: 16px;
+}

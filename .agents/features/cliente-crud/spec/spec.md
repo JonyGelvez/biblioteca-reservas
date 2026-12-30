@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | Aprobada: pendiente de implementar |
+| **Estado** | Implementada: probada en ejecución parcialmente (ver Parte 2) |
 | **Fecha** | 2026-12-30 |
 | **Alcance** | `biblioteca-backend` + `biblioteca-frontend` |
 | **Referencia** | Vertical `Categoria` |
@@ -65,22 +65,36 @@ Frontend (`src/app/`):
 - [ ] Los cinco endpoints responden como indica el contrato.
 - [ ] Una cédula con letras o con otra longitud devuelve `400`.
 - [ ] Un correo con formato incorrecto devuelve `400`.
-- [ ] Una cédula repetida devuelve `409`.
-- [ ] El formulario muestra los errores de validación antes de enviar.
+- [x] Una cédula repetida devuelve `409`.
+- [x] El formulario muestra los errores de validación antes de enviar.
 - [ ] Un id inexistente devuelve `404` con el formato de error común.
 - [ ] La tabla muestra los registros con filtro, paginación y orden.
-- [ ] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
-- [ ] Eliminar pide confirmación.
+- [x] Crear y editar funcionan, y la lista se actualiza sin recargar la página.
+- [x] Eliminar pide confirmación.
 - [ ] La pantalla aparece en el menú lateral.
-- [ ] Backend y frontend compilan.
+- [x] Backend y frontend compilan.
 
 ---
 
 # Parte 2 — Implementación
 
-*Se completa después de implementar.*
+*Completada el 2026-12-30 con el agente `writer-full-stack-code`.*
 
-- **Archivos creados y modificados:** pendiente
-- **Diferencias con la Parte 1:** pendiente
-- **Compilado:** pendiente
-- **Probado en ejecución:** pendiente
+- **Archivos creados y modificados:**
+  - Backend, creados (`biblioteca-backend/src/main/java/com/biblioteca/`): `model/Cliente.java`, `dto/ClienteDTO.java`, `repo/IClienteRepo.java`, `service/IClienteService.java`, `service/impl/ClienteServiceImpl.java`, `controller/ClienteController.java`.
+  - Frontend, creados (`biblioteca-frontend/src/app/`): `model/cliente.ts`, `services/cliente.service.ts`, `store/cliente.store.ts`, `store/cliente-edit.store.ts`, `pages/forms/cliente.form.ts`, `pages/cliente/cliente.component.{ts,html,css}`, `pages/cliente/cliente-edit/cliente-edit.component.{ts,html,css}`.
+  - Frontend, modificados: `pages/pages.routes.ts` (ruta `cliente` con hijas `new` y `edit/:id`) y `pages/layout/layout.component.ts` (entrada "Clientes" en `menus`).
+  - No se modificaron las piezas genéricas (`ICRUD`, `CRUDImpl`, `IGenericRepo`, `GenericService`, `NotificationService`, `ConfirmDialogComponent`, `ResponseExceptionHandler`, `MapperConfig`, interceptor) ni se agregaron dependencias.
+- **Diferencias con la Parte 1:** ninguna en el contrato ni en el modelo; el modelo coincide con la tabla `cliente` de `01_schema.sql`. Decisiones de implementación:
+  - El `409` por cédula repetida y por eliminar un cliente con reservas no se programa en el servicio: lo producen las restricciones `uk_cliente_cedula` y `fk_reserva_cliente` de la base, y `ResponseExceptionHandler` convierte la `DataIntegrityViolationException` en `409` con su mensaje genérico (igual que en `Categoria`). La entidad declara `uk_cliente_cedula` para que coincida con `01_schema.sql`.
+  - Validaciones del DTO: `@NotBlank` + `@Size(max = 70)` en nombres y apellidos; `@NotBlank` + `@Pattern("^\\d{10}$")` en cédula; `@NotBlank` + `@Email` + `@Size(max = 100)` en email.
+  - En el formulario se usan los validadores de Signal Forms `required`, `maxLength`, `pattern(/^\d{10}$/)` y `email`, con mensajes bajo cada campo (se muestran al tocar el campo o al pulsar Guardar). El `email` de Angular y el `@Email` de Jakarta no aplican exactamente la misma expresión; el backend es la validación definitiva.
+  - En `POST` se ignora el `idCliente` que venga en el cuerpo (lo genera la base).
+  - El filtro de la tabla busca por id, nombres, apellidos, cédula y correo.
+  - El campo cédula no lleva el atributo `maxlength`: Signal Forms no lo permite junto a `[formField]` (error NG8022); la longitud la controla el validador `pattern`.
+- **Compilado:**
+  - Backend: `./mvnw clean package -DskipTests` → `Compiling 22 source files ... BUILD SUCCESS`.
+  - Frontend: `npm run build` → primer intento falló con NG8022 (`maxlength` en un input con `[formField]`); se quitó el atributo y el segundo intento terminó con `Application bundle generation complete`, sin errores ni advertencias.
+- **Probado en ejecución:** prueba manual del desarrollador el 2026-12-30, con el backend y PostgreSQL reales y el frontend.
+  - Verificado: listar clientes; crear un cliente con cédula que empieza en cero (el cero inicial se conserva); editar; eliminar con diálogo de confirmación; cédula repetida → `409`; el formulario muestra los errores de cédula y de correo incorrectos antes de enviar; la lista se actualiza sin recargar la página tras crear, editar y eliminar.
+  - Pendiente de probar: códigos exactos del contrato (`201` + `Location`, `204`) y `GET /v1/clientes/{id}` por separado; `400` del backend por cédula o correo inválidos (solo se probó la validación del formulario); errores de nombres y apellidos en el formulario; `404` por id inexistente; filtro, paginación y orden de la tabla; `409` al eliminar un cliente con reservas (aún no existe el módulo de reservas); entrada en el menú lateral.
