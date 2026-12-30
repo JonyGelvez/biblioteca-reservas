@@ -36,5 +36,6 @@ export class LayoutComponent {
     { name: 'Inicio', icon: 'home', url: '/pages/home' },
     { name: 'Categorías', icon: 'category', url: '/pages/categoria' },
     { name: 'Clientes', icon: 'people', url: '/pages/cliente' },
+    { name: 'Libros', icon: 'menu_book', url: '/pages/libro' },
   ];
 }

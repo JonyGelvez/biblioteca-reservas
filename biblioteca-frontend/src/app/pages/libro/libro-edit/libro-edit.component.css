@@ -1,0 +1,14 @@
+.libro-edit {
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.full {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}

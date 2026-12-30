@@ -1,0 +1,61 @@
+<section class="libro-edit mat-elevation-z2">
+    <h3>{{ $isEdit() ? 'Editar libro' : 'Nuevo libro' }}</h3>
+
+    <form (submit)="$event.preventDefault(); save()" novalidate>
+        <mat-form-field class="full">
+            <mat-label>Título</mat-label>
+            <input matInput [formField]="form.titulo">
+            @if (form.titulo().touched()) {
+                @for (error of form.titulo().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <mat-form-field class="full">
+            <mat-label>Autor</mat-label>
+            <input matInput [formField]="form.autor">
+            @if (form.autor().touched()) {
+                @for (error of form.autor().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <mat-form-field class="full">
+            <mat-label>ISBN</mat-label>
+            <input matInput [formField]="form.isbn" placeholder="10 o 13 caracteres, sin guiones">
+            @if (form.isbn().touched()) {
+                @for (error of form.isbn().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <mat-form-field class="full">
+            <mat-label>Categoría</mat-label>
+            <mat-select [formField]="form.idCategoria">
+                @for (c of $categorias(); track c.idCategoria) {
+                    <mat-option [value]="c.idCategoria">{{ c.nombre }}{{ c.estado ? '' : ' (inactiva)' }}</mat-option>
+                }
+            </mat-select>
+            @if (form.idCategoria().touched()) {
+                @for (error of form.idCategoria().errors(); track error.kind) {
+                    <mat-error>{{ error.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+        <!-- Un libro nuevo siempre queda disponible; al editar se puede volver a habilitar -->
+        @if ($isEdit()) {
+            <mat-slide-toggle [formField]="form.disponible">
+                {{ form.disponible().value() ? 'Disponible' : 'Reservado' }}
+            </mat-slide-toggle>
+        }
+
+        <div class="actions">
+            <button mat-flat-button type="submit">Guardar</button>
+            <a mat-button class="cancel-button" routerLink="/pages/libro">Cancelar</a>
+        </div>
+    </form>
+</section>

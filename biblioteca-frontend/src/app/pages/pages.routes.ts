@@ -4,6 +4,8 @@ import { CategoriaComponent } from './categoria/categoria.component';
 import { ClienteEditComponent } from './cliente/cliente-edit/cliente-edit.component';
 import { ClienteComponent } from './cliente/cliente.component';
 import { HomeComponent } from './home/home.component';
+import { LibroEditComponent } from './libro/libro-edit/libro-edit.component';
+import { LibroComponent } from './libro/libro.component';
 
 // Cada spec agrega aqui su ruta (ej. categoria con sus hijas new y edit/:id)
 export const pagesRoutes: Routes = [
@@ -22,6 +24,14 @@ export const pagesRoutes: Routes = [
         children: [
             { path: 'new', component: ClienteEditComponent },
             { path: 'edit/:id', component: ClienteEditComponent },
+        ],
+    },
+    {
+        path: 'libro',
+        component: LibroComponent,
+        children: [
+            { path: 'new', component: LibroEditComponent },
+            { path: 'edit/:id', component: LibroEditComponent },
         ],
     },
 ];
