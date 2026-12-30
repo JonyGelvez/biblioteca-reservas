@@ -1,0 +1,24 @@
+# Secretos: nunca se versionan
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Configuracion local de Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# IDE y sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Compilados y dependencias (cada proyecto tiene ademas su propio .gitignore)
+target/
+node_modules/
+dist/
+.angular/
+*.log
